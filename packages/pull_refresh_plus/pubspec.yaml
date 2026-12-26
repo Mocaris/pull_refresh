@@ -2,6 +2,7 @@ name: pull_refresh_plus
 description: Gesture-driven pull-to-refresh and load-more for static, scrollable and nested content.
 version: 0.1.0
 resolution: workspace
+repository: https://github.com/Mocaris/pull_refresh
 
 environment:
   sdk: ^3.10.9
