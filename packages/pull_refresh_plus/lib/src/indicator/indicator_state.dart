@@ -7,7 +7,7 @@ import '../core/localizations.dart';
 typedef PullRefreshLabelBuilder =
     String? Function(PullRefreshIndicatorState state);
 
-/// State passed to custom header/footer builders.
+/// State passed to indicator build methods and controller snapshots.
 @immutable
 class PullRefreshIndicatorState {
   const PullRefreshIndicatorState({

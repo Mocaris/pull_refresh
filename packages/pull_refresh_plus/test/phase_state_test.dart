@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' show MaterialApp, Scaffold, SliverAppBar;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicators/indicator_support.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
@@ -14,10 +15,10 @@ class _ProcessingIndicator extends PullRefreshIndicator {
     : super(
         style: PullRefreshStyle.follow,
         visibility: PullRefreshVisibility.processing,
-        builder: _build,
       );
 
-  static Widget _build(BuildContext context, PullRefreshIndicatorState state) =>
+  @override
+  Widget build(BuildContext context, PullRefreshIndicatorState state) =>
       const Text('processing indicator');
 
   @override
@@ -83,7 +84,7 @@ void main() {
           final expected = header && result == PullRefreshResult.noMore
               ? PullRefreshResult.failure
               : result;
-          final indicator = PullRefreshIndicator(
+          final indicator = TestHeader(
             builder: (_, state) => Text(state.label),
             style: PullRefreshStyle.follow,
             completeDuration: const Duration(milliseconds: 100),
@@ -183,8 +184,8 @@ void main() {
             controller: controller,
             scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
             triggerDistance: 60,
-            header: const PullRefreshHeader(style: PullRefreshStyle.follow),
-            footer: const PullRefreshFooter(style: PullRefreshStyle.follow),
+            header: const PullClassicHeader(style: PullRefreshStyle.follow),
+            footer: const PullClassicFooter(style: PullRefreshStyle.follow),
             onRefresh: () => calls++,
             onLoad: () => calls++,
             child: const SizedBox.expand(),
@@ -245,7 +246,7 @@ void main() {
               scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
               triggerDistance: 60,
               hasMore: fromResult,
-              footer: const PullRefreshFooter(style: PullRefreshStyle.follow),
+              footer: const PullClassicFooter(style: PullRefreshStyle.follow),
               onLoad: () {
                 calls++;
                 return PullRefreshResult.noMore;

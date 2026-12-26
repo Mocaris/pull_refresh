@@ -237,8 +237,8 @@ class _SecondaryRefreshPageState extends State<SecondaryRefreshPage> {
               controller: _controller,
               onRefresh: _enableRefresh ? _refresh : null,
               onLoad: _load,
-              header: const PullRefreshHeader(style: PullRefreshStyle.follow),
-              footer: const PullRefreshFooter(style: PullRefreshStyle.follow),
+              header: const PullClassicHeader(style: PullRefreshStyle.follow),
+              footer: const PullClassicFooter(style: PullRefreshStyle.follow),
               secondaryHeader: PullRefreshSecondary(
                 triggerDistance: _triggerDistance,
                 extent: _extent == 0 ? null : _extent,

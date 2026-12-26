@@ -2,26 +2,22 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import 'default_indicator.dart';
 import 'indicator_state.dart';
 import 'indicator_types.dart';
 
 export 'indicator_state.dart';
 export 'indicator_types.dart';
 
-/// Builds the visual appearance for a header or footer state.
-typedef PullRefreshIndicatorBuilder =
-    Widget Function(BuildContext context, PullRefreshIndicatorState state);
-
 /// Lifecycle animation hook awaited before or after a task.
 typedef PullRefreshIndicatorCallback =
     FutureOr<void> Function(PullRefreshIndicatorState state);
 
-/// Independent appearance and presentation settings for a header or footer.
+/// Base configuration for a header or footer indicator.
+///
+/// Subclasses implement [build] to render their appearance and animations.
 @immutable
-class PullRefreshIndicator {
+abstract class PullRefreshIndicator {
   const PullRefreshIndicator({
-    this.builder,
     this.style = PullRefreshStyle.fixed,
     this.processingStyle,
     this.position = IndicatorPosition.above,
@@ -42,9 +38,6 @@ class PullRefreshIndicator {
          triggerDistance == null ||
              (triggerDistance > 0 && triggerDistance < double.infinity),
        );
-
-  /// Custom appearance builder; null uses the role's default card.
-  final PullRefreshIndicatorBuilder? builder;
 
   /// Motion during dragging; does not override an explicit [position].
   final PullRefreshStyle style;
@@ -85,10 +78,11 @@ class PullRefreshIndicator {
   final PullRefreshIndicatorCallback? _onStart;
   final PullRefreshIndicatorCallback? _onEnd;
 
-  /// Builds appearance and its animations; layouts do not animate opacity.
-  /// Subclasses can return their own stateful widget.
-  Widget build(BuildContext context, PullRefreshIndicatorState state) =>
-      builder?.call(context, state) ?? DefaultPullIndicator(state: state);
+  /// Builds the appearance and its animations for [state].
+  ///
+  /// Implementations own their stateful widgets and animation controllers;
+  /// shared layout code does not add opacity animations.
+  Widget build(BuildContext context, PullRefreshIndicatorState state);
 
   /// Awaited before the refresh/load task in [PullRefreshPhase.ready].
   FutureOr<void> onStart(PullRefreshIndicatorState state) =>

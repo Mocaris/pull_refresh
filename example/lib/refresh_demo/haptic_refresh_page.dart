@@ -105,11 +105,11 @@ class _HapticRefreshPageState extends State<HapticRefreshPage> {
             child: PullRefresh(
               onRefresh: _refresh,
               onLoad: _load,
-              header: PullRefreshHeader(
+              header: PullClassicHeader(
                 style: PullRefreshStyle.follow,
                 haptic: _headerHaptic,
               ),
-              footer: PullRefreshFooter(
+              footer: PullClassicFooter(
                 style: PullRefreshStyle.follow,
                 haptic: _footerHaptic,
               ),

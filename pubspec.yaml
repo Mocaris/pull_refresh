@@ -1,0 +1,10 @@
+name: pull_refresh_workspace
+description: Pub workspace for pull_refresh_plus and its example app.
+publish_to: none
+
+environment:
+  sdk: ^3.10.9
+
+workspace:
+  - packages/pull_refresh_plus
+  - example

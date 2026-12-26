@@ -12,6 +12,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicators/bezier_background.dart';
 import 'package:pull_refresh_plus/src/indicator/indicators/bezier_circle_painters.dart';
 import 'package:pull_refresh_plus/src/indicator/indicators/bezier_hour_glass.dart';
@@ -114,14 +115,8 @@ void main() {
           }
 
           final indicator = header
-              ? PullRefreshHeader(
-                  builder: capture,
-                  onStart: (_) => start.future,
-                )
-              : PullRefreshFooter(
-                  builder: capture,
-                  onStart: (_) => start.future,
-                );
+              ? TestHeader(builder: capture, onStart: (_) => start.future)
+              : TestFooter(builder: capture, onStart: (_) => start.future);
           await tester.pumpWidget(
             MaterialApp(
               home: PullRefresh(

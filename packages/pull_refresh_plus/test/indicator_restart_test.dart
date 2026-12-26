@@ -11,7 +11,7 @@ import 'package:pull_refresh_plus/pull_refresh_plus.dart';
 final _indicators = <(String, PullRefreshIndicator Function(bool))>[
   (
     'Default',
-    (header) => header ? const PullRefreshHeader() : const PullRefreshFooter(),
+    (header) => header ? const PullClassicHeader() : const PullClassicFooter(),
   ),
   (
     'Classic',

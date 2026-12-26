@@ -18,7 +18,7 @@ Future<void> _open(WidgetTester tester, String title) async {
 
 Future<void> _finish(WidgetTester tester) async {
   await tester.pump();
-  await tester.pump(const Duration(milliseconds: 700));
+  await tester.pump(const Duration(milliseconds: 1200));
   await tester.pumpAndSettle();
 }
 
@@ -123,8 +123,8 @@ void main() {
       await _select(tester, '刷新阈值：', '40 px');
       await _select(tester, '加载阈值：', '160 px');
       final refresh = tester.widget<PullRefresh>(find.byType(PullRefresh));
-      expect(refresh.header.triggerDistance, 40);
-      expect(refresh.footer.triggerDistance, 160);
+      expect(refresh.header!.triggerDistance, 40);
+      expect(refresh.footer!.triggerDistance, 160);
       await _pull(tester, 100);
       expect(find.text('刷新次数：1 · 加载次数：0'), findsOneWidget);
       await tester.tap(find.text('滚到底部'));

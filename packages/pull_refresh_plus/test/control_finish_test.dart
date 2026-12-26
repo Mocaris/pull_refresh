@@ -2,13 +2,14 @@ import 'package:flutter/material.dart' show MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
 
 // Static appearance so a processing task does not spin an endless animation.
 PullRefreshIndicator _indicator({PullRefreshIndicatorCallback? onEnd}) =>
-    PullRefreshIndicator(
+    TestHeader(
       style: PullRefreshStyle.follow,
       onEnd: onEnd,
       builder: (_, state) => Text(state.label),

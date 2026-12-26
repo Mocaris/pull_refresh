@@ -39,7 +39,7 @@ Future<void> _pull(WidgetTester tester, double dx) async {
   await gesture.moveBy(Offset(dx - dx.sign * 20, 0));
   await tester.pump();
   await gesture.up();
-  await tester.pump(const Duration(milliseconds: 700));
+  await tester.pump(const Duration(milliseconds: 1200));
   await tester.pumpAndSettle();
 }
 
@@ -69,8 +69,8 @@ void main() {
       await _select(tester, '布局', 'unFollow');
       await _select(tester, '外观', name);
       final refresh = tester.widget<PullRefresh>(find.byType(PullRefresh));
-      expect(refresh.header.style, style);
-      expect(refresh.footer.style, style);
+      expect(refresh.header!.style, style);
+      expect(refresh.footer!.style, style);
     }
   });
 
@@ -144,16 +144,16 @@ void main() {
           : IndicatorPosition.behind;
       await _select(tester, '指示器层级', position.name);
       final refresh = tester.widget<PullRefresh>(find.byType(PullRefresh));
-      expect(refresh.header.position, position);
-      expect(refresh.footer.position, position);
-      expect(refresh.header.style, style);
-      expect(refresh.footer.style, style);
+      expect(refresh.header!.position, position);
+      expect(refresh.footer!.position, position);
+      expect(refresh.header!.style, style);
+      expect(refresh.footer!.style, style);
       expect(
-        refresh.header.runtimeType.toString(),
+        refresh.header!.runtimeType.toString(),
         'Pull${appearances[i]}Header',
       );
       expect(
-        refresh.footer.runtimeType.toString(),
+        refresh.footer!.runtimeType.toString(),
         'Pull${appearances[i]}Footer',
       );
       await _pull(tester, 140);
@@ -215,7 +215,7 @@ void main() {
       await tester.pump();
       expect(tester.takeException(), isNull);
       await gesture.up();
-      await tester.pump(const Duration(milliseconds: 700));
+      await tester.pump(const Duration(milliseconds: 1200));
       await tester.pumpAndSettle();
       expect(find.text('刷新次数：1 · 加载次数：0 · 数据条数：12'), findsOneWidget);
       expect(tester.takeException(), isNull);

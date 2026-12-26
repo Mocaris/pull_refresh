@@ -1,9 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart' show MaterialApp, Scaffold, Card;
+import 'package:flutter/material.dart' show Icons, MaterialApp, Scaffold, Card;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
@@ -23,6 +24,36 @@ Future<void> _call(WidgetTester tester, Future<void> task) async {
 }
 
 void main() {
+  testWidgets('absent header and footer resolve to Classic by default', (
+    tester,
+  ) async {
+    final controller = PullRefreshController();
+    addTearDown(controller.dispose);
+    await _mount(
+      tester,
+      PullRefresh(
+        controller: controller,
+        onRefresh: () {},
+        child: const SizedBox.expand(),
+      ),
+    );
+    final refresh = tester.widget<PullRefresh>(find.byType(PullRefresh));
+    expect(refresh.header, isNull);
+    expect(refresh.footer, isNull);
+    expect(refresh.physics, isNull);
+    const empty = PullRefreshConfiguration(child: SizedBox());
+    expect(empty.header, isA<PullClassicHeader>());
+    expect(empty.footer, isA<PullClassicFooter>());
+    expect(empty.physics, isA<PullRefreshPhysics>());
+    final gesture = await _drag(tester);
+    expect(find.byType(Card), findsNothing);
+    expect(find.byIcon(Icons.arrow_downward), findsOneWidget);
+    expect(controller.headerState!.label, '松开刷新');
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(find.byType(Card), findsNothing);
+  });
+
   testWidgets('scope supplies roles, physics, labels and semantic actions', (
     tester,
   ) async {
@@ -34,12 +65,12 @@ void main() {
     await _mount(
       tester,
       PullRefreshConfiguration(
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           visibility: PullRefreshVisibility.always,
           builder: (_, state) => Text('header: ${state.label}'),
         ),
-        footer: PullRefreshFooter(
+        footer: TestFooter(
           style: PullRefreshStyle.unFollow,
           visibility: PullRefreshVisibility.always,
           builder: (_, state) => Text('footer: ${state.label}'),
@@ -85,7 +116,7 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('explicit default objects and local labels override the scope', (
+  testWidgets('explicit objects and local labels override the scope', (
     tester,
   ) async {
     final controller = PullRefreshController();
@@ -103,8 +134,8 @@ void main() {
         labelBuilder: (_) => 'Scope',
         child: PullRefresh(
           controller: controller,
-          header: const PullRefreshHeader(),
-          footer: const PullRefreshFooter(),
+          header: const PullClassicHeader(),
+          footer: const PullClassicFooter(),
           physics: const PullRefreshPhysics(),
           labelBuilder: (_) => 'Local',
           refreshSemanticLabel: 'Local refresh',
@@ -116,12 +147,9 @@ void main() {
       ),
     );
     expect(find.byType(Card), findsNothing);
-    final before = tester.getRect(find.byKey(const ValueKey('content')));
     final gesture = await _drag(tester);
-    expect(find.byType(Card), findsOneWidget);
     expect(find.text('Local'), findsOneWidget);
     expect(controller.headerState!.visualOffset, greaterThan(10));
-    expect(tester.getRect(find.byKey(const ValueKey('content'))), before);
     await gesture.cancel();
     await tester.pumpAndSettle();
     final actions = tester
@@ -149,7 +177,7 @@ void main() {
           children: [
             Expanded(
               child: PullRefresh(
-                header: PullRefreshHeader(
+                header: TestHeader(
                   visibility: PullRefreshVisibility.always,
                   builder: (_, state) => Text(state.label),
                 ),
@@ -160,7 +188,7 @@ void main() {
             Expanded(
               child: PullRefreshConfiguration(
                 child: PullRefresh(
-                  header: PullRefreshHeader(
+                  header: TestHeader(
                     visibility: PullRefreshVisibility.always,
                     builder: (_, state) => Text(state.label),
                   ),
@@ -231,7 +259,8 @@ void main() {
     await _mount(
       tester,
       PullRefreshConfiguration(
-        header: PullRefreshHeader(
+        header: PullClassicHeader(
+          completeDuration: Duration.zero,
           onStart: (_) {
             oldStarts++;
           },
@@ -245,7 +274,8 @@ void main() {
     await _mount(
       tester,
       PullRefreshConfiguration(
-        header: PullRefreshHeader(
+        header: PullClassicHeader(
+          completeDuration: Duration.zero,
           onStart: (_) {
             newStarts++;
           },
@@ -293,11 +323,11 @@ void main() {
       await _mount(
         tester,
         PullRefreshConfiguration(
-          header: PullRefreshHeader(
+          header: TestHeader(
             style: PullRefreshStyle.follow,
             builder: (_, state) => Text('Scoped ${state.label}'),
           ),
-          footer: PullRefreshFooter(
+          footer: TestFooter(
             style: PullRefreshStyle.unFollow,
             builder: (_, state) => Text('Scoped ${state.label}'),
           ),

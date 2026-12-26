@@ -136,8 +136,8 @@ class _AutoLoadPageState extends State<AutoLoadPage> {
               autoLoadDistance: _enabled ? _distance : null,
               onRefresh: _refresh,
               onLoad: _load,
-              header: const PullRefreshHeader(style: PullRefreshStyle.follow),
-              footer: const PullRefreshFooter(style: PullRefreshStyle.follow),
+              header: const PullClassicHeader(style: PullRefreshStyle.follow),
+              footer: const PullClassicFooter(style: PullRefreshStyle.follow),
               child: ListView.builder(
                 controller: _scroll,
                 itemExtent: 56,

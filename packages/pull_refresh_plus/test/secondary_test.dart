@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' show MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
@@ -35,45 +36,43 @@ Future<TestGesture> _drag(WidgetTester tester, double dy) async {
 }
 
 void main() {
-  testWidgets('release past secondary threshold opens panel instead of refresh', (
-    tester,
-  ) async {
-    var refreshes = 0;
-    await _mount(
-      tester,
-      PullRefresh(
-        header: PullRefreshHeader(
-          style: PullRefreshStyle.follow,
-          builder: _appearance,
+  testWidgets(
+    'release past secondary threshold opens panel instead of refresh',
+    (tester) async {
+      var refreshes = 0;
+      await _mount(
+        tester,
+        PullRefresh(
+          header: TestHeader(
+            style: PullRefreshStyle.follow,
+            builder: _appearance,
+          ),
+          secondaryHeader: _secondary(),
+          onRefresh: () {
+            refreshes++;
+            return PullRefreshResult.success;
+          },
+          child: const SizedBox.expand(),
         ),
-        secondaryHeader: _secondary(),
-        onRefresh: () {
-          refreshes++;
-          return PullRefreshResult.success;
-        },
-        child: const SizedBox.expand(),
-      ),
-    );
-    expect(find.byKey(_panelKey), findsNothing);
-    final gesture = await _drag(tester, 150);
-    expect(find.text('松开刷新'), findsOneWidget);
-    expect(find.byKey(_panelKey), findsNothing);
-    await gesture.moveBy(const Offset(0, 60));
-    await tester.pump();
-    expect(find.byKey(_panelKey), findsOneWidget);
-    expect(find.text('second armed'), findsOneWidget);
-    expect(find.text('松开刷新'), findsNothing);
-    expect(
-      tester.getSize(find.byKey(_panelKey)).height,
-      lessThan(300),
-    );
-    await gesture.up();
-    await tester.pumpAndSettle();
-    expect(refreshes, 0);
-    expect(find.text('second open'), findsOneWidget);
-    expect(tester.getSize(find.byKey(_panelKey)).height, 300);
-    expect(tester.takeException(), isNull);
-  });
+      );
+      expect(find.byKey(_panelKey), findsNothing);
+      final gesture = await _drag(tester, 150);
+      expect(find.text('松开刷新'), findsOneWidget);
+      expect(find.byKey(_panelKey), findsNothing);
+      await gesture.moveBy(const Offset(0, 60));
+      await tester.pump();
+      expect(find.byKey(_panelKey), findsOneWidget);
+      expect(find.text('second armed'), findsOneWidget);
+      expect(find.text('松开刷新'), findsNothing);
+      expect(tester.getSize(find.byKey(_panelKey)).height, lessThan(300));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(refreshes, 0);
+      expect(find.text('second open'), findsOneWidget);
+      expect(tester.getSize(find.byKey(_panelKey)).height, 300);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('releasing between thresholds still refreshes normally', (
     tester,
@@ -82,7 +81,7 @@ void main() {
     await _mount(
       tester,
       PullRefresh(
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -109,7 +108,7 @@ void main() {
     await _mount(
       tester,
       PullRefresh(
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -141,7 +140,7 @@ void main() {
     await _mount(
       tester,
       PullRefresh(
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -162,10 +161,7 @@ void main() {
     await closing.moveBy(const Offset(0, -120));
     await tester.pump();
     expect(find.byKey(_panelKey), findsOneWidget);
-    expect(
-      tester.getSize(find.byKey(_panelKey)).height,
-      lessThan(300),
-    );
+    expect(tester.getSize(find.byKey(_panelKey)).height, lessThan(300));
     await closing.up();
     await tester.pumpAndSettle();
     expect(find.byKey(_panelKey), findsNothing);
@@ -186,7 +182,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -221,7 +217,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -268,7 +264,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -301,7 +297,7 @@ void main() {
     await _mount(
       tester,
       PullRefreshConfiguration(
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -353,7 +349,7 @@ void main() {
           controller: controller,
           scrollDirection: config.axis,
           reverse: config.reverse,
-          header: PullRefreshHeader(
+          header: TestHeader(
             style: PullRefreshStyle.follow,
             builder: _appearance,
           ),

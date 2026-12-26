@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart'
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
@@ -26,7 +27,7 @@ Future<void> _pull(
 }
 
 PullRefreshIndicator _indicator({PullRefreshIndicatorCallback? onEnd}) =>
-    PullRefreshIndicator(
+    TestHeader(
       style: PullRefreshStyle.follow,
       completeDuration: const Duration(milliseconds: 100),
       onEnd: onEnd,
@@ -68,7 +69,7 @@ void main() {
                     loads++;
                     return PullRefreshResult.noMore;
                   },
-                  footer: PullRefreshFooter(
+                  footer: TestFooter(
                     style: style,
                     position: position,
                     visibility: visibility,
@@ -93,8 +94,7 @@ void main() {
               await gesture.moveBy(const Offset(0, -150));
               await tester.pump(const Duration(milliseconds: 250));
               final visible =
-                  visibility == PullRefreshVisibility.onDrag ||
-                  alwaysVisible;
+                  visibility == PullRefreshVisibility.onDrag || alwaysVisible;
               expect(
                 find.byKey(footerKey),
                 visible ? findsOneWidget : findsNothing,
@@ -365,7 +365,7 @@ void main() {
           update = setState;
           return PullRefresh(
             hasMore: hasMore,
-            footer: PullRefreshFooter(
+            footer: TestFooter(
               visibility: PullRefreshVisibility.always,
               builder: (_, state) => Text(state.label),
             ),

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart'
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicator_layout.dart';
 import 'package:pull_refresh_plus/src/indicator/styles/indicator_styles.dart';
 
@@ -60,7 +61,7 @@ void main() {
               return task.future;
             }
 
-            final indicator = PullRefreshIndicator(
+            final indicator = TestHeader(
               style: style,
               builder: (context, value) {
                 state = value;
@@ -72,8 +73,8 @@ void main() {
               PullRefresh(
                 onRefresh: isHeader ? run : null,
                 onLoad: isHeader ? null : run,
-                header: isHeader ? indicator : const PullRefreshIndicator(),
-                footer: isHeader ? const PullRefreshIndicator() : indicator,
+                header: isHeader ? indicator : const PullClassicFooter(),
+                footer: isHeader ? const PullClassicHeader() : indicator,
                 child: const SizedBox.expand(
                   child: ColoredBox(color: Colors.white),
                 ),
@@ -120,7 +121,7 @@ void main() {
     testWidgets('behind is uncovered before following: header=$isHeader', (
       tester,
     ) async {
-      const indicator = PullRefreshIndicator(
+      const indicator = TestHeader(
         extent: 64,
         style: PullRefreshStyle.follow,
         position: IndicatorPosition.behind,
@@ -218,8 +219,8 @@ void main() {
               child: PullRefresh(
                 onRefresh: isHeader ? run : null,
                 onLoad: isHeader ? null : run,
-                header: const PullRefreshIndicator(builder: _indicator),
-                footer: const PullRefreshIndicator(builder: _indicator),
+                header: const TestHeader(builder: _indicator),
+                footer: const TestFooter(builder: _indicator),
                 child: const SizedBox.expand(
                   child: ColoredBox(key: _bodyKey, color: Colors.white),
                 ),
@@ -285,15 +286,15 @@ void main() {
             return task.future;
           }
 
-          const indicator = PullRefreshIndicator(builder: _indicator);
+          const indicator = TestHeader(builder: _indicator);
           await _mount(
             tester,
             PullRefresh(
               triggerDistance: triggerDistance,
               onRefresh: isHeader ? run : null,
               onLoad: isHeader ? null : run,
-              header: isHeader ? indicator : const PullRefreshIndicator(),
-              footer: isHeader ? const PullRefreshIndicator() : indicator,
+              header: isHeader ? indicator : const PullClassicFooter(),
+              footer: isHeader ? const PullClassicHeader() : indicator,
               child: const SizedBox.expand(
                 child: ColoredBox(key: _bodyKey, color: Colors.white),
               ),
@@ -363,17 +364,14 @@ void main() {
           return task.future;
         }
 
-        final indicator = PullRefreshIndicator(
-          style: style,
-          builder: _indicator,
-        );
+        final indicator = TestHeader(style: style, builder: _indicator);
         await _mount(
           tester,
           PullRefresh(
             onRefresh: isHeader ? run : null,
             onLoad: isHeader ? null : run,
-            header: isHeader ? indicator : const PullRefreshIndicator(),
-            footer: isHeader ? const PullRefreshIndicator() : indicator,
+            header: isHeader ? indicator : const PullClassicFooter(),
+            footer: isHeader ? const PullClassicHeader() : indicator,
             child: const SizedBox.expand(
               child: ColoredBox(key: _bodyKey, color: Colors.white),
             ),
@@ -456,7 +454,7 @@ void main() {
         'style changes preserve scrollable: header=$isHeader $position',
         (tester) async {
           final task = Completer<void>();
-          final indicator = PullRefreshIndicator(
+          final indicator = TestHeader(
             style: PullRefreshStyle.follow,
             processingStyle: PullRefreshStyle.unFollow,
             position: position,
@@ -467,8 +465,8 @@ void main() {
             PullRefresh(
               onRefresh: isHeader ? () => task.future : null,
               onLoad: isHeader ? null : () => task.future,
-              header: isHeader ? indicator : const PullRefreshIndicator(),
-              footer: isHeader ? const PullRefreshIndicator() : indicator,
+              header: isHeader ? indicator : const PullClassicFooter(),
+              footer: isHeader ? const PullClassicHeader() : indicator,
               child: ListView.builder(
                 itemExtent: 50,
                 itemCount: 80,
@@ -513,7 +511,7 @@ void main() {
           'return remains continuous: header=$isHeader $style persistent=$persistent',
           (tester) async {
             final task = Completer<void>();
-            final indicator = PullRefreshIndicator(
+            final indicator = TestHeader(
               style: style,
               processingStyle: style == PullRefreshStyle.fixed
                   ? PullRefreshStyle.follow
@@ -528,8 +526,8 @@ void main() {
               PullRefresh(
                 onRefresh: isHeader ? () => task.future : null,
                 onLoad: isHeader ? null : () => task.future,
-                header: isHeader ? indicator : const PullRefreshIndicator(),
-                footer: isHeader ? const PullRefreshIndicator() : indicator,
+                header: isHeader ? indicator : const PullClassicFooter(),
+                footer: isHeader ? const PullClassicHeader() : indicator,
                 child: const SizedBox.expand(
                   child: ColoredBox(color: Colors.white),
                 ),
@@ -598,7 +596,7 @@ void main() {
           'indicator geometry stays continuous: header=$isHeader $style to $processingStyle',
           (tester) async {
             final task = Completer<void>();
-            final indicator = PullRefreshIndicator(
+            final indicator = TestHeader(
               style: style,
               processingStyle: processingStyle,
               builder: _indicator,
@@ -608,8 +606,8 @@ void main() {
               PullRefresh(
                 onRefresh: isHeader ? () => task.future : null,
                 onLoad: isHeader ? null : () => task.future,
-                header: isHeader ? indicator : const PullRefreshIndicator(),
-                footer: isHeader ? const PullRefreshIndicator() : indicator,
+                header: isHeader ? indicator : const PullClassicFooter(),
+                footer: isHeader ? const PullClassicHeader() : indicator,
                 child: const SizedBox.expand(
                   child: ColoredBox(color: Colors.white),
                 ),
@@ -673,10 +671,7 @@ void main() {
       testWidgets('zero-offset frame does not flash: header=$isHeader $style', (
         tester,
       ) async {
-        final indicator = PullRefreshIndicator(
-          style: style,
-          builder: _indicator,
-        );
+        final indicator = TestHeader(style: style, builder: _indicator);
         Future<void> render(double offset) => _mount(
           tester,
           PullRefreshLayout(
@@ -743,7 +738,7 @@ void main() {
         'visibility does not control content motion: header=$isHeader $visibility',
         (tester) async {
           final task = Completer<void>();
-          final indicator = PullRefreshIndicator(
+          final indicator = TestHeader(
             style: PullRefreshStyle.follow,
             visibility: visibility,
             builder: _indicator,
@@ -753,8 +748,8 @@ void main() {
             PullRefresh(
               onRefresh: isHeader ? () => task.future : null,
               onLoad: isHeader ? null : () => task.future,
-              header: isHeader ? indicator : const PullRefreshIndicator(),
-              footer: isHeader ? const PullRefreshIndicator() : indicator,
+              header: isHeader ? indicator : const PullClassicFooter(),
+              footer: isHeader ? const PullClassicHeader() : indicator,
               child: const Center(key: _bodyKey, child: Text('content')),
             ),
           );
@@ -798,8 +793,8 @@ void main() {
           builder: (context, value, _) => PullRefresh(
             onRefresh: isHeader && value ? run : null,
             onLoad: !isHeader && value ? run : null,
-            header: const PullRefreshIndicator(style: PullRefreshStyle.follow),
-            footer: const PullRefreshIndicator(style: PullRefreshStyle.follow),
+            header: const PullClassicHeader(style: PullRefreshStyle.follow),
+            footer: const PullClassicFooter(style: PullRefreshStyle.follow),
             child: const Center(key: _bodyKey, child: Text('content')),
           ),
         ),
@@ -826,7 +821,7 @@ void main() {
           'content transitions without jumps: header=$isHeader $dragStyle to $processingStyle',
           (tester) async {
             final task = Completer<void>();
-            final indicator = PullRefreshIndicator(
+            final indicator = TestHeader(
               style: dragStyle,
               processingStyle: processingStyle,
               completeDuration: const Duration(milliseconds: 200),
@@ -837,8 +832,8 @@ void main() {
               PullRefresh(
                 onRefresh: isHeader ? () => task.future : null,
                 onLoad: isHeader ? null : () => task.future,
-                header: isHeader ? indicator : const PullRefreshIndicator(),
-                footer: isHeader ? const PullRefreshIndicator() : indicator,
+                header: isHeader ? indicator : const PullClassicFooter(),
+                footer: isHeader ? const PullClassicHeader() : indicator,
                 child: const Center(key: _bodyKey, child: Text('content')),
               ),
             );
@@ -898,7 +893,7 @@ void main() {
       ) async {
         final task = Completer<void>();
         PullRefreshIndicatorState? state;
-        final indicator = PullRefreshIndicator(
+        final indicator = TestHeader(
           extent: 64,
           style: style,
           visibility: style == PullRefreshStyle.fixed
@@ -915,8 +910,8 @@ void main() {
           PullRefresh(
             onRefresh: isHeader ? () => task.future : null,
             onLoad: isHeader ? null : () => task.future,
-            header: isHeader ? indicator : const PullRefreshIndicator(),
-            footer: isHeader ? const PullRefreshIndicator() : indicator,
+            header: isHeader ? indicator : const PullClassicFooter(),
+            footer: isHeader ? const PullClassicHeader() : indicator,
             child: const SizedBox.expand(
               child: ColoredBox(key: _bodyKey, color: Colors.white),
             ),
@@ -981,7 +976,7 @@ void main() {
           return task.future;
         }
 
-        final indicator = PullRefreshIndicator(
+        final indicator = TestHeader(
           visibility: visibility,
           builder: _indicator,
         );
@@ -993,8 +988,8 @@ void main() {
           PullRefresh(
             onRefresh: isHeader ? run : null,
             onLoad: isHeader ? null : run,
-            header: isHeader ? indicator : const PullRefreshIndicator(),
-            footer: isHeader ? const PullRefreshIndicator() : indicator,
+            header: isHeader ? indicator : const PullClassicFooter(),
+            footer: isHeader ? const PullClassicHeader() : indicator,
             child: const Center(child: Text('content')),
           ),
         );
@@ -1057,7 +1052,7 @@ void main() {
                 body: Builder(
                   builder: (context) => PullRefresh(
                     onRefresh: () => task.future,
-                    header: PullRefreshIndicator(
+                    header: TestHeader(
                       builder: _indicator,
                       style: style,
                       position: position,
@@ -1152,7 +1147,7 @@ void main() {
       tester,
       PullRefresh(
         onRefresh: () => task.future,
-        header: PullRefreshIndicator(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (context, value) {
             state = value;
@@ -1206,7 +1201,7 @@ void main() {
           onLoad: () async {
             loads++;
           },
-          header: PullRefreshIndicator(
+          header: TestHeader(
             visibility: PullRefreshVisibility.always,
             completeDuration: const Duration(milliseconds: 200),
             builder: (context, value) {
@@ -1259,7 +1254,7 @@ void main() {
         onRefresh: () async {
           if (++calls == 1) throw error;
         },
-        header: PullRefreshIndicator(
+        header: TestHeader(
           builder: _indicator,
           completeDuration: const Duration(milliseconds: 200),
         ),
@@ -1298,7 +1293,7 @@ void main() {
             loads++;
             hasMore.value = false;
           },
-          footer: PullRefreshIndicator(
+          footer: TestFooter(
             builder: _indicator,
             visibility: PullRefreshVisibility.always,
             completeDuration: const Duration(milliseconds: 200),
@@ -1332,7 +1327,7 @@ void main() {
       tester,
       PullRefresh(
         onRefresh: () async {},
-        header: PullRefreshIndicator(
+        header: TestHeader(
           builder: _indicator,
           completeDuration: const Duration(milliseconds: 200),
         ),

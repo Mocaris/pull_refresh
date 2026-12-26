@@ -38,7 +38,8 @@ void main() {
                 : PullRefreshResult.success;
             final task = notifier.run(
               isHeader: header,
-              indicator: PullRefreshIndicator(
+              indicator: PullClassicHeader(
+                completeDuration: Duration.zero,
                 onEnd: (state) {
                   ended = state.result;
                 },

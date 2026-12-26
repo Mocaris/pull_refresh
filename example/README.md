@@ -1,6 +1,7 @@
 # pull_refresh_plus example
 
-Example and interactive test app for [`pull_refresh_plus`](../packages/pull_refresh_plus/README.md).
+Interactive example and widget-test app for
+[`pull_refresh_plus`](../packages/pull_refresh_plus/README.md).
 
 ## Run
 
@@ -9,9 +10,15 @@ flutter pub get
 flutter run
 ```
 
-The home page lists examples for the default indicators, custom indicators,
-nested scrolling, horizontal refresh, controllers, haptic feedback, second-level
-pages, independent triggers and automatic loading.
+The home page lists examples for:
+
+- static content and nested scroll views
+- `ListView`, `GridView` and `SingleChildScrollView`
+- custom indicators and horizontal refresh/load
+- controller-driven tasks and controlled finish
+- independent trigger configuration and automatic loading
+- haptic feedback and secondary pages
+- a parameters playground covering `PullRefresh` options
 
 ## Test
 

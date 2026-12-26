@@ -8,6 +8,7 @@ import 'package:flutter/material.dart'
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicators/water_drop_indicator.dart';
 import 'package:pull_refresh_plus/src/indicator/indicators/water_drop_painter.dart';
 
@@ -295,7 +296,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: PullRefresh(
-            header: PullRefreshHeader(
+            header: TestHeader(
               extent: 60,
               onStart: (_) => start.future,
               builder: (context, state) {

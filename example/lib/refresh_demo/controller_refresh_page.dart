@@ -98,8 +98,8 @@ class _ControllerRefreshPageState extends State<ControllerRefreshPage> {
               controller: _controller,
               onRefresh: _refresh,
               onLoad: _load,
-              header: const PullRefreshHeader(style: PullRefreshStyle.follow),
-              footer: const PullRefreshFooter(style: PullRefreshStyle.follow),
+              header: const PullClassicHeader(style: PullRefreshStyle.follow),
+              footer: const PullClassicFooter(style: PullRefreshStyle.follow),
               child: const Center(
                 child: Padding(
                   padding: EdgeInsets.all(24),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' show Colors, MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicator_layout.dart';
 import 'package:pull_refresh_plus/src/indicator/styles/indicator_styles.dart';
 
@@ -56,7 +57,7 @@ void main() {
                   return PullRefresh(
                     controller: controller,
                     scrollDirection: axis,
-                    header: PullRefreshHeader(
+                    header: TestHeader(
                       style: style,
                       visibility: PullRefreshVisibility.always,
                       position: rearHeader
@@ -64,7 +65,7 @@ void main() {
                           : IndicatorPosition.above,
                       builder: appearance,
                     ),
-                    footer: PullRefreshFooter(
+                    footer: TestFooter(
                       style: style,
                       visibility: PullRefreshVisibility.always,
                       position: rearHeader
@@ -113,7 +114,7 @@ void main() {
     testWidgets(
       'behind clips unrevealed area over transparent content: header=$header',
       (tester) async {
-        const indicator = PullRefreshIndicator(
+        const indicator = TestHeader(
           extent: 64,
           style: PullRefreshStyle.follow,
           position: IndicatorPosition.behind,
@@ -161,7 +162,7 @@ void main() {
       'behind remains clipped when switching to fixed: header=$header',
       (tester) async {
         final task = Completer<void>();
-        final indicator = PullRefreshIndicator(
+        final indicator = TestHeader(
           style: PullRefreshStyle.follow,
           position: IndicatorPosition.behind,
           processingStyle: PullRefreshStyle.fixed,

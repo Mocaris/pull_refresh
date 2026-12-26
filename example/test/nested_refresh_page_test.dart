@@ -68,19 +68,19 @@ void main() {
         ('Delivery', const PullDeliveryHeader(), const PullDeliveryFooter()),
         (
           '默认',
-          const PullRefreshHeader(style: PullRefreshStyle.follow),
-          const PullRefreshFooter(style: PullRefreshStyle.follow),
+          const PullClassicHeader(style: PullRefreshStyle.follow),
+          const PullClassicFooter(style: PullRefreshStyle.follow),
         ),
       ]) {
         final oldFooter = refresh().footer;
         await _select(tester, 'Header', option.$1);
-        expect(refresh().header.runtimeType, option.$2.runtimeType);
-        expect(refresh().header.style, option.$2.style);
+        expect(refresh().header!.runtimeType, option.$2.runtimeType);
+        expect(refresh().header!.style, option.$2.style);
         expect(refresh().footer, same(oldFooter));
         final oldHeader = refresh().header;
         await _select(tester, 'Footer', option.$1);
-        expect(refresh().footer.runtimeType, option.$3.runtimeType);
-        expect(refresh().footer.style, option.$3.style);
+        expect(refresh().footer!.runtimeType, option.$3.runtimeType);
+        expect(refresh().footer!.style, option.$3.style);
         expect(refresh().header, same(oldHeader));
         expect(tester.state(find.byType(NestedScrollView)), same(nested));
         expect(nested.outerController.offset, outerOffset);

@@ -18,7 +18,7 @@ Future<void> _pull(
 }
 
 Future<void> _finishTask(WidgetTester tester) async {
-  await tester.pump(const Duration(milliseconds: 700));
+  await tester.pump(const Duration(milliseconds: 1200));
   await tester.pumpAndSettle();
 }
 
@@ -37,11 +37,7 @@ Future<void> _openExample(WidgetTester tester, String label) async {
 }
 
 void _expectIndicatorBelowHeader(WidgetTester tester, String label) {
-  final indicator = find.ancestor(
-    of: find.text(label),
-    matching: find.byType(Card),
-  );
-  final indicatorRect = tester.getRect(indicator);
+  final indicatorRect = tester.getRect(find.text(label));
   final headerRect = tester.getRect(find.widgetWithText(Tab, '长列表'));
   expect(indicatorRect.top, greaterThanOrEqualTo(headerRect.bottom));
   expect(
@@ -265,7 +261,7 @@ void main() {
         await select('Header 外观', appearance);
         final headerType = tester
             .widget<PullRefresh>(find.byType(PullRefresh))
-            .header
+            .header!
             .runtimeType;
         expect(headerType.toString(), 'Pull${appearance}Header');
         final expectedStyle = switch (appearance) {
@@ -282,14 +278,14 @@ void main() {
         };
         if (expectedStyle != null) {
           expect(
-            tester.widget<PullRefresh>(find.byType(PullRefresh)).header.style,
+            tester.widget<PullRefresh>(find.byType(PullRefresh)).header!.style,
             expectedStyle,
           );
         }
         expect(
           tester
               .widget<PullRefresh>(find.byType(PullRefresh))
-              .footer
+              .footer!
               .runtimeType
               .toString(),
           '_DemoFooter',
@@ -298,14 +294,14 @@ void main() {
         expect(
           tester
               .widget<PullRefresh>(find.byType(PullRefresh))
-              .footer
+              .footer!
               .runtimeType
               .toString(),
           'Pull${appearance}Footer',
         );
         if (expectedStyle != null) {
           expect(
-            tester.widget<PullRefresh>(find.byType(PullRefresh)).footer.style,
+            tester.widget<PullRefresh>(find.byType(PullRefresh)).footer!.style,
             expectedStyle,
           );
         }
@@ -351,7 +347,7 @@ void main() {
         expect(
           tester
               .widget<PullRefresh>(find.byType(PullRefresh))
-              .header
+              .header!
               .runtimeType
               .toString(),
           '_DemoHeader',
@@ -359,7 +355,7 @@ void main() {
         expect(
           tester
               .widget<PullRefresh>(find.byType(PullRefresh))
-              .footer
+              .footer!
               .runtimeType
               .toString(),
           'Pull${appearance}Footer',
@@ -459,7 +455,7 @@ void main() {
     await tester.tap(find.text('behind').last);
     await tester.pumpAndSettle();
     expect(
-      tester.widget<PullRefresh>(find.byType(PullRefresh)).header.position,
+      tester.widget<PullRefresh>(find.byType(PullRefresh)).header!.position,
       IndicatorPosition.behind,
     );
 

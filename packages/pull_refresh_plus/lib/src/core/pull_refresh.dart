@@ -6,8 +6,6 @@ import 'package:flutter/rendering.dart' show CustomSemanticsAction;
 
 import 'configuration.dart';
 import '../controller/controller.dart';
-import '../indicator/footer.dart';
-import '../indicator/header.dart';
 import '../indicator/indicator.dart';
 import '../indicator/indicator_layout.dart';
 import '../indicator/indicator_notifier.dart';
@@ -50,9 +48,9 @@ class PullRefresh extends StatefulWidget {
     this.controller,
     this.initialRefresh = false,
     this.autoLoadDistance,
-    PullRefreshPhysics? physics,
-    PullRefreshIndicator? header,
-    PullRefreshIndicator? footer,
+    this.physics,
+    this.header,
+    this.footer,
     this.labelBuilder,
     this.refreshSemanticLabel,
     this.loadSemanticLabel,
@@ -61,13 +59,7 @@ class PullRefresh extends StatefulWidget {
     this.scrollDirection = Axis.vertical,
     this.reverse = false,
     this.allowChildScrollWhileProcessing = true,
-  }) : physics = physics ?? const PullRefreshPhysics(),
-       header = header ?? const PullRefreshHeader(),
-       footer = footer ?? const PullRefreshFooter(),
-       _inheritPhysics = physics == null,
-       _inheritHeader = header == null,
-       _inheritFooter = footer == null,
-       assert(triggerDistance > 0 && triggerDistance < double.infinity),
+  }) : assert(triggerDistance > 0 && triggerDistance < double.infinity),
        assert(
          autoLoadDistance == null ||
              (autoLoadDistance >= 0 && autoLoadDistance < double.infinity),
@@ -87,11 +79,9 @@ class PullRefresh extends StatefulWidget {
   /// Includes user, ballistic and programmatic scrolling; no static-child loads.
   final double? autoLoadDistance;
 
-  /// Explicit physics or the package fallback; inherited physics is resolved by State.
-  final PullRefreshPhysics physics;
-  final bool _inheritPhysics;
-  final bool _inheritHeader;
-  final bool _inheritFooter;
+  /// Explicit pull physics, or null to inherit
+  /// [PullRefreshConfiguration.physics], falling back to [PullRefreshPhysics].
+  final PullRefreshPhysics? physics;
 
   /// Overrides the subtree label builder; return null for the configured
   /// localization or Chinese fallback.
@@ -132,11 +122,13 @@ class PullRefresh extends StatefulWidget {
   /// Enables the load edge; false disables loading regardless of noMore.
   final bool hasMore;
 
-  /// Explicit header or the package fallback; inherited values are resolved by State.
-  final PullRefreshIndicator header;
+  /// Explicit header, or null to inherit [PullRefreshConfiguration.header],
+  /// falling back to [PullClassicHeader].
+  final PullRefreshIndicator? header;
 
-  /// Explicit footer or the package fallback; inherited values are resolved by State.
-  final PullRefreshIndicator footer;
+  /// Explicit footer, or null to inherit [PullRefreshConfiguration.footer],
+  /// falling back to [PullClassicFooter].
+  final PullRefreshIndicator? footer;
 
   /// Finger distance beyond the scroll boundary, excluding touch slop.
   final double triggerDistance;

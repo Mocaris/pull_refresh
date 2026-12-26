@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/gestures.dart' show PointerScrollEvent;
 import 'package:flutter/material.dart'
     show
-        Card,
         DefaultTabController,
         MaterialApp,
         Scaffold,
@@ -136,9 +135,7 @@ void main() {
         );
 
         void expectVisible(String label) {
-          final indicator = tester.getRect(
-            find.ancestor(of: find.text(label), matching: find.byType(Card)),
-          );
+          final indicator = tester.getRect(find.text(label));
           expect(
             indicator.top,
             greaterThanOrEqualTo(
@@ -523,7 +520,7 @@ void main() {
       await _mount(
         tester,
         PullRefresh(
-          header: const PullRefreshIndicator(style: PullRefreshStyle.follow),
+          header: const PullClassicHeader(style: PullRefreshStyle.follow),
           onRefresh: () async {
             calls++;
           },
@@ -858,7 +855,7 @@ void main() {
     await _mount(
       tester,
       PullRefresh(
-        header: const PullRefreshIndicator(style: PullRefreshStyle.follow),
+        header: const PullClassicHeader(style: PullRefreshStyle.follow),
         onRefresh: () async {
           calls++;
         },

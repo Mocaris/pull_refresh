@@ -103,7 +103,7 @@ class _ParametersRefreshPageState extends State<ParametersRefreshPage> {
     _LabelMode.hidden => (_) => '',
   };
 
-  PullRefreshHeader _header() => PullRefreshHeader(
+  PullRefreshHeader _header() => PullClassicHeader(
     style: _style,
     processingStyle: _processingStyle,
     position: _position,
@@ -113,7 +113,7 @@ class _ParametersRefreshPageState extends State<ParametersRefreshPage> {
     safeArea: _safeArea,
   );
 
-  PullRefreshFooter _footer() => PullRefreshFooter(
+  PullRefreshFooter _footer() => PullClassicFooter(
     style: _style,
     processingStyle: _processingStyle,
     position: _position,

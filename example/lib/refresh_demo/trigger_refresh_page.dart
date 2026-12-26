@@ -188,13 +188,13 @@ class _TriggerRefreshPageState extends State<TriggerRefreshPage> {
             child: PullRefresh(
               onRefresh: _refresh,
               onLoad: _load,
-              header: PullRefreshHeader(
+              header: PullClassicHeader(
                 style: PullRefreshStyle.follow,
                 triggerDistance: _headerDistance,
                 triggerMode: _headerMode,
                 triggerWhenReach: _headerWhenReach,
               ),
-              footer: PullRefreshFooter(
+              footer: PullClassicFooter(
                 style: PullRefreshStyle.follow,
                 triggerDistance: _footerDistance,
                 triggerMode: _footerMode,

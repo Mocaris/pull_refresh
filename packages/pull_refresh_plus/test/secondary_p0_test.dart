@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
@@ -34,7 +35,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (_, state) => Text(state.label),
         ),
@@ -90,7 +91,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (_, state) => Text(state.label),
         ),
@@ -168,7 +169,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (_, state) => Text(state.label),
         ),
@@ -207,7 +208,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (_, state) => Text(state.label),
         ),
@@ -285,7 +286,7 @@ void main() {
                       appBar: AppBar(title: const Text('二楼测试路由')),
                       body: PullRefresh(
                         controller: controller,
-                        header: PullRefreshHeader(
+                        header: TestHeader(
                           style: PullRefreshStyle.follow,
                           builder: (_, state) => Text(state.label),
                         ),
@@ -340,7 +341,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (_, state) => Text(state.label),
         ),
@@ -379,7 +380,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (_, state) => Text(state.label),
         ),

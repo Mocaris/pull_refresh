@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' show MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
@@ -45,8 +46,8 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: const PullRefreshHeader(builder: _indicator),
-        footer: const PullRefreshFooter(builder: _indicator),
+        header: const TestHeader(builder: _indicator),
+        footer: const TestFooter(builder: _indicator),
         onRefresh: () => pending.future,
         child: _list(scroll),
       ),
@@ -75,8 +76,8 @@ void main() {
       PullRefresh(
         controller: controller,
         allowChildScrollWhileProcessing: false,
-        header: const PullRefreshHeader(builder: _indicator),
-        footer: const PullRefreshFooter(builder: _indicator),
+        header: const TestHeader(builder: _indicator),
+        footer: const TestFooter(builder: _indicator),
         onRefresh: () => pending.future,
         child: _list(scroll, onTap: () => taps++),
       ),
@@ -116,8 +117,8 @@ void main() {
       PullRefresh(
         controller: controller,
         allowChildScrollWhileProcessing: false,
-        header: const PullRefreshHeader(builder: _indicator),
-        footer: const PullRefreshFooter(builder: _indicator),
+        header: const TestHeader(builder: _indicator),
+        footer: const TestFooter(builder: _indicator),
         onLoad: () => pending.future,
         child: _list(scroll),
       ),
@@ -145,8 +146,8 @@ void main() {
         tester,
         PullRefresh(
           controller: controller,
-          header: const PullRefreshHeader(builder: _indicator),
-          footer: const PullRefreshFooter(builder: _indicator),
+          header: const TestHeader(builder: _indicator),
+          footer: const TestFooter(builder: _indicator),
           onRefresh: () async {},
           child: _list(scroll),
         ),
@@ -178,8 +179,8 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: const PullRefreshHeader(builder: _indicator),
-        footer: const PullRefreshFooter(builder: _indicator),
+        header: const TestHeader(builder: _indicator),
+        footer: const TestFooter(builder: _indicator),
         onLoad: () async {},
         child: _list(scroll),
       ),
@@ -213,8 +214,8 @@ void main() {
       PullRefresh(
         controller: controller,
         allowChildScrollWhileProcessing: false,
-        header: const PullRefreshHeader(builder: _indicator),
-        footer: const PullRefreshFooter(builder: _indicator),
+        header: const TestHeader(builder: _indicator),
+        footer: const TestFooter(builder: _indicator),
         onRefresh: () => pending.future,
         onLoad: () => pending.future,
         child: _list(scroll),
@@ -243,8 +244,8 @@ void main() {
       PullRefresh(
         controller: controller,
         allowChildScrollWhileProcessing: false,
-        header: const PullRefreshHeader(builder: _indicator),
-        footer: const PullRefreshFooter(builder: _indicator),
+        header: const TestHeader(builder: _indicator),
+        footer: const TestFooter(builder: _indicator),
         onRefresh: () async {},
         onLoad: () => loadPending.future,
         child: _list(scroll),

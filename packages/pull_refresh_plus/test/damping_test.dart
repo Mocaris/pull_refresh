@@ -5,6 +5,7 @@ import 'package:flutter/material.dart'
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 const _bodyKey = ValueKey('damped body');
 const _indicatorKey = ValueKey('damped indicator');
@@ -49,7 +50,7 @@ void main() {
       ) async {
         PullRefreshIndicatorState? state;
         var calls = 0;
-        final indicator = PullRefreshIndicator(
+        final indicator = TestHeader(
           style: PullRefreshStyle.follow,
           position: IndicatorPosition.behind,
           builder: (context, value) {
@@ -68,8 +69,8 @@ void main() {
               : () async {
                   calls++;
                 },
-          header: isHeader ? indicator : const PullRefreshIndicator(),
-          footer: isHeader ? const PullRefreshIndicator() : indicator,
+          header: isHeader ? indicator : const PullClassicFooter(),
+          footer: isHeader ? const PullClassicHeader() : indicator,
           child: ColoredBox(
             key: _bodyKey,
             color: Colors.white,
@@ -145,7 +146,7 @@ void main() {
           return task.future;
         }
 
-        final indicator = PullRefreshIndicator(
+        final indicator = TestHeader(
           style: PullRefreshStyle.follow,
           position: IndicatorPosition.behind,
           builder: (context, value) {
@@ -158,8 +159,8 @@ void main() {
           PullRefresh(
             onRefresh: isHeader ? run : null,
             onLoad: isHeader ? null : run,
-            header: isHeader ? indicator : const PullRefreshIndicator(),
-            footer: isHeader ? const PullRefreshIndicator() : indicator,
+            header: isHeader ? indicator : const PullClassicFooter(),
+            footer: isHeader ? const PullClassicHeader() : indicator,
             child: const Center(child: Text('static')),
           ),
         );
@@ -201,7 +202,7 @@ void main() {
       tester,
       PullRefresh(
         onRefresh: () async {},
-        header: PullRefreshIndicator(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           position: IndicatorPosition.behind,
           builder: (context, value) {
@@ -239,7 +240,7 @@ void main() {
           onRefresh: () async {
             calls++;
           },
-          header: PullRefreshIndicator(
+          header: TestHeader(
             style: PullRefreshStyle.follow,
             position: IndicatorPosition.behind,
             builder: (context, value) {
@@ -284,7 +285,7 @@ void main() {
         data: const MediaQueryData(disableAnimations: true),
         child: PullRefresh(
           onRefresh: () => task.future,
-          header: PullRefreshIndicator(
+          header: TestHeader(
             style: PullRefreshStyle.follow,
             position: IndicatorPosition.behind,
             builder: (context, value) {

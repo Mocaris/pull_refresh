@@ -19,7 +19,7 @@ Future<void> _open(WidgetTester tester) async {
 
 Future<void> _finish(WidgetTester tester) async {
   await tester.pump();
-  await tester.pump(const Duration(milliseconds: 700));
+  await tester.pump(const Duration(milliseconds: 1200));
   await tester.pumpAndSettle();
 }
 
@@ -75,8 +75,8 @@ void main() {
   ) async {
     await _open(tester);
     final refresh = tester.widget<PullRefresh>(find.byType(PullRefresh));
-    expect(refresh.header.haptic, PullRefreshHaptic.mediumImpact);
-    expect(refresh.footer.haptic, PullRefreshHaptic.lightImpact);
+    expect(refresh.header!.haptic, PullRefreshHaptic.mediumImpact);
+    expect(refresh.footer!.haptic, PullRefreshHaptic.lightImpact);
     expect(find.textContaining('Header 震动：mediumImpact'), findsOneWidget);
     expect(find.textContaining('Footer 震动：lightImpact'), findsOneWidget);
 
@@ -100,8 +100,8 @@ void main() {
     await _select(tester, 'Header 震动：', 'heavyImpact');
     await _select(tester, 'Footer 震动：', 'none');
     var refresh = tester.widget<PullRefresh>(find.byType(PullRefresh));
-    expect(refresh.header.haptic, PullRefreshHaptic.heavyImpact);
-    expect(refresh.footer.haptic, PullRefreshHaptic.none);
+    expect(refresh.header!.haptic, PullRefreshHaptic.heavyImpact);
+    expect(refresh.footer!.haptic, PullRefreshHaptic.none);
 
     final down = await _drag(tester, 150);
     expect(haptics.map((call) => call.arguments), [
@@ -116,7 +116,7 @@ void main() {
 
     await _select(tester, 'Footer 震动：', 'vibrate');
     refresh = tester.widget<PullRefresh>(find.byType(PullRefresh));
-    expect(refresh.footer.haptic, PullRefreshHaptic.vibrate);
+    expect(refresh.footer!.haptic, PullRefreshHaptic.vibrate);
     await _pull(tester, -150);
     expect(haptics, hasLength(2));
     expect(haptics.last.method, 'HapticFeedback.vibrate');

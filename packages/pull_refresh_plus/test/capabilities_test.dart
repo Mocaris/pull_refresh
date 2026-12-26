@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicator_layout.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
@@ -69,8 +70,8 @@ void main() {
                   controller: controller,
                   scrollDirection: axis,
                   reverse: reverse,
-                  header: const PullRefreshHeader(builder: _indicatorText),
-                  footer: PullRefreshFooter(
+                  header: const TestHeader(builder: _indicatorText),
+                  footer: TestFooter(
                     builder: _indicatorText,
                     safeArea: footerSafe,
                   ),
@@ -152,7 +153,7 @@ void main() {
             controller: controller,
             scrollDirection: axis,
             autoLoadDistance: 60,
-            footer: PullRefreshFooter(
+            footer: TestFooter(
               builder: _indicatorText,
               onStart: (_) {
                 starts++;
@@ -213,7 +214,7 @@ void main() {
             update = setState;
             return PullRefresh(
               autoLoadDistance: 0,
-              footer: const PullRefreshFooter(
+              footer: const TestFooter(
                 style: PullRefreshStyle.follow,
                 builder: _indicatorText,
               ),
@@ -312,7 +313,7 @@ void main() {
         tester,
         PullRefresh(
           controller: controller,
-          header: PullRefreshHeader(
+          header: PullClassicHeader(
             style: PullRefreshStyle.follow,
             onEnd: (_) => end.future,
           ),
@@ -394,7 +395,7 @@ void main() {
             final controller = PullRefreshController();
             addTearDown(controller.dispose);
             var builds = 0;
-            final indicator = PullRefreshIndicator(
+            final indicator = TestHeader(
               position: position,
               style: style,
               builder: (_, state) {
@@ -406,8 +407,8 @@ void main() {
               tester,
               PullRefresh(
                 controller: controller,
-                header: header ? indicator : const PullRefreshHeader(),
-                footer: header ? const PullRefreshFooter() : indicator,
+                header: header ? indicator : const PullClassicHeader(),
+                footer: header ? const PullClassicFooter() : indicator,
                 onRefresh: () {},
                 onLoad: () {},
                 child: const SizedBox.expand(),
@@ -455,7 +456,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: PullRefreshHeader(
+        header: TestHeader(
           position: IndicatorPosition.custom,
           onStart: (_) => starts++,
           onEnd: (_) => ends++,
@@ -484,8 +485,8 @@ void main() {
       tester,
       PullRefresh(
         triggerDistance: 250,
-        header: const PullRefreshHeader(triggerDistance: 40),
-        footer: const PullRefreshFooter(triggerDistance: 180),
+        header: const PullClassicHeader(triggerDistance: 40),
+        footer: const PullClassicFooter(triggerDistance: 180),
         onRefresh: () => refreshes++,
         onLoad: () => loads++,
         child: const SizedBox.expand(),
@@ -508,11 +509,11 @@ void main() {
         await _mount(
           tester,
           PullRefresh(
-            header: const PullRefreshHeader(
+            header: const PullClassicHeader(
               triggerWhenReach: true,
               triggerDistance: 40,
             ),
-            footer: const PullRefreshFooter(
+            footer: const PullClassicFooter(
               triggerWhenReach: true,
               triggerDistance: 40,
             ),
@@ -547,8 +548,8 @@ void main() {
           await _mount(
             tester,
             PullRefresh(
-              header: PullRefreshHeader(triggerMode: mode),
-              footer: PullRefreshFooter(triggerMode: mode),
+              header: PullClassicHeader(triggerMode: mode),
+              footer: PullClassicFooter(triggerMode: mode),
               onRefresh: () => calls++,
               onLoad: () => calls++,
               child: _list(scroll),
@@ -572,7 +573,7 @@ void main() {
     await _mount(
       tester,
       PullRefresh(
-        header: const PullRefreshHeader(
+        header: const PullClassicHeader(
           triggerMode: PullRefreshTriggerMode.onEdge,
         ),
         onRefresh: () => calls++,
@@ -797,8 +798,8 @@ void main() {
               controller: controller,
               scrollDirection: axis,
               reverse: reverse,
-              header: const PullRefreshHeader(),
-              footer: const PullRefreshFooter(safeArea: false),
+              header: const PullClassicHeader(),
+              footer: const PullClassicFooter(safeArea: false),
               onRefresh: () {},
               onLoad: () {},
               child: const SizedBox.expand(),
@@ -829,7 +830,10 @@ void main() {
             maxOverOffset: 30,
             spring: SpringDescription(mass: 1, stiffness: 200, damping: 30),
           ),
-          header: const PullRefreshHeader(style: PullRefreshStyle.follow),
+          header: const PullClassicHeader(
+            style: PullRefreshStyle.follow,
+            completeDuration: Duration.zero,
+          ),
           onRefresh: () => refreshes++,
           child: const SizedBox.expand(),
         ),
@@ -854,7 +858,7 @@ void main() {
         RepaintBoundary(
           key: boundary,
           child: PullRefresh(
-            header: PullRefreshHeader(
+            header: TestHeader(
               position: position,
               visibility: PullRefreshVisibility.always,
               builder: (_, _) => const ColoredBox(color: Color(0xff0000ff)),
@@ -964,8 +968,8 @@ void main() {
         PullRefresh(
           controller: controller,
           autoLoadDistance: 60,
-          header: const PullRefreshHeader(builder: _indicatorText),
-          footer: PullRefreshFooter(
+          header: const TestHeader(builder: _indicatorText),
+          footer: PullClassicFooter(
             onStart: (_) => starts++,
             onEnd: (_) => ends++,
           ),
@@ -1092,7 +1096,7 @@ void main() {
         tester,
         PullRefresh(
           controller: controller,
-          header: const PullRefreshHeader(
+          header: const TestHeader(
             style: PullRefreshStyle.follow,
             builder: _indicatorText,
           ),
@@ -1125,7 +1129,7 @@ void main() {
       tester,
       PullRefresh(
         controller: controller,
-        header: const PullRefreshHeader(builder: _indicatorText),
+        header: const TestHeader(builder: _indicatorText),
         onRefresh: () => pending.future,
         child: const SizedBox.expand(),
       ),
@@ -1151,7 +1155,7 @@ void main() {
       PullRefresh(
         controller: controller,
         physics: const PullRefreshPhysics(maxOverOffset: 30),
-        header: const PullRefreshHeader(
+        header: const TestHeader(
           style: PullRefreshStyle.follow,
           builder: _indicatorText,
         ),
@@ -1185,7 +1189,7 @@ void main() {
       PullRefresh(
         controller: controller,
         autoLoadDistance: 60,
-        footer: const PullRefreshFooter(builder: _indicatorText),
+        footer: const TestFooter(builder: _indicatorText),
         onLoad: () {
           loads++;
           return pending.future;
@@ -1247,7 +1251,7 @@ void main() {
             maxOverOffset: 30,
             spring: SpringDescription(mass: 1, stiffness: 200, damping: 10),
           ),
-          header: const PullRefreshHeader(
+          header: const TestHeader(
             style: PullRefreshStyle.follow,
             builder: _indicatorText,
           ),

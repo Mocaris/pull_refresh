@@ -7,6 +7,7 @@ import 'package:flutter/semantics.dart'
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicators/scene_indicator_view.dart';
 
 const _start = Offset(400, 250);
@@ -262,7 +263,7 @@ void main() {
             builder: (context, setState) {
               update = setState;
               final name = replacement ? 'new' : 'old';
-              final indicator = PullRefreshIndicator(
+              final indicator = TestHeader(
                 extent: replacement ? 180 : 72,
                 style: replacement
                     ? PullRefreshStyle.fixed
@@ -345,7 +346,7 @@ void main() {
             scrollDirection: replacement ? Axis.horizontal : Axis.vertical,
             triggerDistance: replacement ? 240 : 80,
             onRefresh: () async => calls++,
-            header: PullRefreshHeader(
+            header: TestHeader(
               builder: (_, state) {
                 displayed = state;
                 return const SizedBox();
@@ -390,7 +391,7 @@ void main() {
           update = setState;
           return PullRefresh(
             onRefresh: () => task.future,
-            header: PullRefreshHeader(
+            header: TestHeader(
               completeDuration: const Duration(milliseconds: 100),
               onEnd: (state) {
                 expect(state.phase, PullRefreshPhase.ending);
@@ -475,7 +476,7 @@ void main() {
                   inner++;
                   await task.future;
                 },
-                header: PullRefreshHeader(
+                header: TestHeader(
                   builder: (_, state) =>
                       const ColoredBox(key: marker, color: Colors.blue),
                 ),
@@ -523,7 +524,7 @@ void main() {
               calls.add(name);
               return replacement ? newTask.future : oldTask.future;
             },
-            header: PullRefreshHeader(
+            header: TestHeader(
               extent: replacement ? 180 : 72,
               style: PullRefreshStyle.follow,
               builder: (_, state) {

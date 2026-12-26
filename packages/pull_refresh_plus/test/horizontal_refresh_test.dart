@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' show Colors, MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 const _body = ValueKey('horizontal body');
 const _header = ValueKey('horizontal header');
@@ -94,7 +95,7 @@ void main() {
                 PullRefreshIndicatorState? state;
                 var starts = 0;
                 var ends = 0;
-                final indicator = PullRefreshIndicator(
+                final indicator = TestHeader(
                   extent: 64,
                   style: style,
                   position: layer,
@@ -113,8 +114,8 @@ void main() {
                   PullRefresh(
                     scrollDirection: Axis.horizontal,
                     reverse: reverse,
-                    header: header ? indicator : const PullRefreshHeader(),
-                    footer: header ? const PullRefreshFooter() : indicator,
+                    header: header ? indicator : const PullClassicHeader(),
+                    footer: header ? const PullClassicFooter() : indicator,
                     onRefresh: header ? () => task.future : null,
                     onLoad: header ? null : () => task.future,
                     child: const ColoredBox(
@@ -330,7 +331,7 @@ void main() {
       tester,
       PullRefresh(
         scrollDirection: Axis.horizontal,
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: (_, _) => const ColoredBox(key: _header, color: Colors.blue),
         ),

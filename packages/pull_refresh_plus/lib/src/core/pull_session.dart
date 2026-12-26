@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-import 'configuration.dart';
+import '../indicator/footer/classic_footer.dart';
+import '../indicator/header/classic_header.dart';
 import '../indicator/indicator.dart';
+import '../core/configuration.dart';
 import 'localizations.dart';
 import 'refresh_physics.dart';
 import '../secondary/secondary.dart';
@@ -50,7 +52,7 @@ class PullRefreshSession {
   /// Trailing safe-area inset for the footer edge.
   final double footerSafeOffset;
 
-  /// Label builder captured for this session.
+  /// Resolves the label builder captured for this session.
   final PullRefreshLabelBuilder? labelBuilder;
 
   /// Localization snapshot captured for this session.
@@ -78,12 +80,9 @@ class PullRefreshSession {
 /// Resolves one immutable operation snapshot from widget, subtree and device.
 PullRefreshSession resolvePullRefreshSession({
   required BuildContext context,
-  required PullRefreshIndicator header,
-  required PullRefreshIndicator footer,
-  required bool inheritHeader,
-  required bool inheritFooter,
-  required bool inheritPhysics,
-  required PullRefreshPhysics physics,
+  required PullRefreshIndicator? header,
+  required PullRefreshIndicator? footer,
+  required PullRefreshPhysics? physics,
   required PullRefreshCallback? onRefresh,
   required PullRefreshCallback? onLoad,
   required double defaultTriggerDistance,
@@ -94,8 +93,10 @@ PullRefreshSession resolvePullRefreshSession({
   required PullRefreshLocalizations? localizations,
 }) {
   final defaults = PullRefreshConfiguration.maybeOf(context);
-  final resolvedHeader = inheritHeader ? defaults?.header ?? header : header;
-  final resolvedFooter = inheritFooter ? defaults?.footer ?? footer : footer;
+  final resolvedHeader =
+      header ?? defaults?.header ?? const PullClassicHeader();
+  final resolvedFooter =
+      footer ?? defaults?.footer ?? const PullClassicFooter();
   final direction = getAxisDirectionFromAxisReverseAndDirectionality(
     context,
     scrollDirection,
@@ -125,7 +126,7 @@ PullRefreshSession resolvePullRefreshSession({
     onRefresh: onRefresh,
     onLoad: onLoad,
     triggerDistance: defaultTriggerDistance,
-    physics: inheritPhysics ? defaults?.physics ?? physics : physics,
+    physics: physics ?? defaults?.physics ?? const PullRefreshPhysics(),
     labelBuilder: labelBuilder ?? defaults?.labelBuilder,
     localizations: localizations,
     secondaryHeader: secondary,

@@ -2,9 +2,10 @@ name: example
 description: Example and test app for pull_refresh_plus.
 publish_to: 'none'
 version: 1.0.0+1
+resolution: workspace
 
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.10.9
 
 dependencies:
   flutter:

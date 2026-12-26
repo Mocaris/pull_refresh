@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' show Colors, MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 const _bodyKey = ValueKey('lifecycle body');
 
@@ -55,7 +56,7 @@ void main() {
         final end = Completer<void>();
         final events = <String>[];
         PullRefreshIndicatorState? state;
-        final indicator = PullRefreshIndicator(
+        final indicator = TestHeader(
           style: style,
           completeDuration: const Duration(milliseconds: 100),
           onStart: (value) {
@@ -132,7 +133,7 @@ void main() {
 
     testWidgets('cancelled pulls skip hooks: header=$isHeader', (tester) async {
       final events = <String>[];
-      final indicator = PullRefreshIndicator(
+      final indicator = PullClassicHeader(
         onStart: (_) => events.add('start'),
         onEnd: (_) => events.add('end'),
       );
@@ -169,7 +170,8 @@ void main() {
               }
             }
 
-            final indicator = PullRefreshIndicator(
+            final indicator = PullClassicHeader(
+              completeDuration: Duration.zero,
               onStart: (_) => invoke('start'),
               onEnd: (value) {
                 ends++;
@@ -226,7 +228,8 @@ void main() {
         tester,
         PullRefresh(
           onRefresh: () async => await invoke('task'),
-          header: PullRefreshIndicator(
+          header: PullClassicHeader(
+            completeDuration: Duration.zero,
             onStart: (_) => invoke('start'),
             onEnd: (_) => invoke('end'),
           ),
@@ -276,9 +279,7 @@ void main() {
           return PullRefresh(
             hasMore: hasMore,
             onLoad: () async => update(() => hasMore = false),
-            footer: PullRefreshIndicator(
-              onEnd: (state) => noMore = state.noMore,
-            ),
+            footer: PullClassicFooter(onEnd: (state) => noMore = state.noMore),
             child: const SizedBox.expand(),
           );
         },
@@ -304,7 +305,7 @@ void main() {
           final name = replace ? 'new' : 'old';
           return PullRefresh(
             onRefresh: () => task.future,
-            header: PullRefreshIndicator(
+            header: TestHeader(
               onEnd: (_) => ends.add(name),
               builder: (_, state) => Text(state.label),
             ),
@@ -328,7 +329,7 @@ void main() {
       tester,
       PullRefresh(
         onRefresh: () async {},
-        header: PullRefreshIndicator(
+        header: PullClassicHeader(
           completeDuration: const Duration(milliseconds: 100),
           onEnd: (_) => ends++,
         ),

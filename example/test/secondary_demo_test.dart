@@ -33,7 +33,7 @@ Future<void> _select(WidgetTester tester, String label, String value) async {
 
 Future<void> _finish(WidgetTester tester) async {
   await tester.pump();
-  await tester.pump(const Duration(milliseconds: 700));
+  await tester.pump(const Duration(milliseconds: 1200));
   await tester.pumpAndSettle();
 }
 

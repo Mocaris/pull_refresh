@@ -4,8 +4,8 @@ import 'package:pull_refresh_plus/pull_refresh_plus.dart';
 enum _Indicator {
   standard(
     '默认',
-    PullRefreshHeader(style: PullRefreshStyle.follow),
-    PullRefreshFooter(style: PullRefreshStyle.follow),
+    PullClassicHeader(style: PullRefreshStyle.follow),
+    PullClassicFooter(style: PullRefreshStyle.follow),
   ),
   classic('Classic', PullClassicHeader(), PullClassicFooter()),
   material('Material', PullMaterialHeader(), PullMaterialFooter()),

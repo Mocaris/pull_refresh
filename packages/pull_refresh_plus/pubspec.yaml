@@ -1,11 +1,11 @@
 name: pull_refresh_plus
-description: Gesture-driven pull refresh and load for static and nested content.
+description: Gesture-driven pull-to-refresh and load-more for static, scrollable and nested content.
 version: 0.1.0
-publish_to: 'none'
+resolution: workspace
 
 environment:
-  sdk: ^3.9.2
-  flutter: ">=3.35.3"
+  sdk: ^3.10.9
+  flutter: ">=3.38.10"
 
 dependencies:
   flutter:

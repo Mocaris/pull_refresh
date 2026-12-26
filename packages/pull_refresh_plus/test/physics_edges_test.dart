@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' show MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 import 'package:pull_refresh_plus/src/indicator/indicator_layout.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
@@ -34,11 +35,11 @@ void main() {
           headerMaxOverOffset: 20,
           footerMaxOverOffset: 60,
         ),
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
-        footer: PullRefreshFooter(
+        footer: TestFooter(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -85,11 +86,11 @@ void main() {
           maxOverOffset: 40,
           footerMaxOverOffset: 10,
         ),
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
-        footer: PullRefreshFooter(
+        footer: TestFooter(
           style: PullRefreshStyle.follow,
           builder: _appearance,
         ),
@@ -125,11 +126,11 @@ void main() {
             headerMaxOverOffset: 25,
             footerMaxOverOffset: 45,
           ),
-          header: PullRefreshHeader(
+          header: TestHeader(
             style: PullRefreshStyle.follow,
             builder: _appearance,
           ),
-          footer: PullRefreshFooter(
+          footer: TestFooter(
             style: PullRefreshStyle.follow,
             builder: _appearance,
           ),
@@ -138,9 +139,7 @@ void main() {
           child: const SizedBox.expand(),
         ),
       );
-      final task = isHeader
-          ? controller.callRefresh()
-          : controller.callLoad();
+      final task = isHeader ? controller.callRefresh() : controller.callLoad();
       await tester.pumpAndSettle();
       final expected = isHeader ? 25.0 : 45.0;
       final state = isHeader

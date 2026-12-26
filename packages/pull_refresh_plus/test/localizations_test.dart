@@ -4,6 +4,7 @@ import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 const _en = PullRefreshLocalizations(Locale('en'));
 const _zh = PullRefreshLocalizations(Locale('zh'));
@@ -26,24 +27,26 @@ PullRefreshIndicatorState _state({
   triggerDistance: 80,
 );
 
-Map<CustomSemanticsAction, VoidCallback> _actions(WidgetTester tester) =>
-    tester
-        .widget<Semantics>(
-          find
-              .descendant(
-                of: find.byType(PullRefresh),
-                matching: find.byType(Semantics),
-              )
-              .first,
-        )
-        .properties
-        .customSemanticsActions!;
+Map<CustomSemanticsAction, VoidCallback> _actions(WidgetTester tester) => tester
+    .widget<Semantics>(
+      find
+          .descendant(
+            of: find.byType(PullRefresh),
+            matching: find.byType(Semantics),
+          )
+          .first,
+    )
+    .properties
+    .customSemanticsActions!;
 
 void main() {
   test('english labels cover every phase and direction', () {
     expect(_state().defaultLabel, 'Pull to refresh');
     expect(_state(isHeader: false).defaultLabel, 'Pull up to load');
-    expect(_state(direction: AxisDirection.up).defaultLabel, 'Pull up to refresh');
+    expect(
+      _state(direction: AxisDirection.up).defaultLabel,
+      'Pull up to refresh',
+    );
     expect(
       _state(isHeader: false, direction: AxisDirection.up).defaultLabel,
       'Pull down to load',
@@ -66,17 +69,11 @@ void main() {
     );
     for (final isHeader in [true, false]) {
       expect(
-        _state(
-          isHeader: isHeader,
-          phase: PullRefreshPhase.armed,
-        ).defaultLabel,
+        _state(isHeader: isHeader, phase: PullRefreshPhase.armed).defaultLabel,
         isHeader ? 'Release to refresh' : 'Release to load',
       );
       expect(
-        _state(
-          isHeader: isHeader,
-          phase: PullRefreshPhase.ready,
-        ).defaultLabel,
+        _state(isHeader: isHeader, phase: PullRefreshPhase.ready).defaultLabel,
         isHeader ? 'Ready to refresh' : 'Ready to load',
       );
       expect(
@@ -110,7 +107,10 @@ void main() {
         ).defaultLabel,
         'No more data',
       );
-      expect(_state(isHeader: isHeader).defaultLabel == 'No more data', isFalse);
+      expect(
+        _state(isHeader: isHeader).defaultLabel == 'No more data',
+        isFalse,
+      );
     }
     expect(_state(noMore: true).defaultLabel, 'No more data');
     expect(
@@ -121,7 +121,10 @@ void main() {
       'Refresh succeeded',
     );
     expect(_state(l10n: _zh).defaultLabel, '下拉刷新');
-    expect(_state(l10n: _zh, phase: PullRefreshPhase.armed).defaultLabel, '松开刷新');
+    expect(
+      _state(l10n: _zh, phase: PullRefreshPhase.armed).defaultLabel,
+      '松开刷新',
+    );
     expect(
       _state(
         l10n: _zh,
@@ -158,11 +161,11 @@ void main() {
               textDirection: TextDirection.ltr,
               child: PullRefresh(
                 controller: controller,
-                header: PullRefreshHeader(
+                header: TestHeader(
                   visibility: PullRefreshVisibility.always,
                   builder: (_, state) => Text('H:${state.label}'),
                 ),
-                footer: PullRefreshFooter(
+                footer: TestFooter(
                   visibility: PullRefreshVisibility.always,
                   builder: (_, state) => Text('F:${state.label}'),
                 ),
@@ -193,47 +196,48 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('labelBuilder wins during drag and falls back to localized label', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: const [PullRefreshLocalizations.delegate],
-        supportedLocales: PullRefreshLocalizations.supportedLocales,
-        home: Scaffold(
-          body: PullRefresh(
-            labelBuilder: (state) =>
-                state.phase == PullRefreshPhase.idle ? 'Custom' : null,
-            header: PullRefreshHeader(
-              style: PullRefreshStyle.follow,
-              visibility: PullRefreshVisibility.always,
-              builder: (_, state) => Text('H:${state.label}'),
+  testWidgets(
+    'labelBuilder wins during drag and falls back to localized label',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [PullRefreshLocalizations.delegate],
+          supportedLocales: PullRefreshLocalizations.supportedLocales,
+          home: Scaffold(
+            body: PullRefresh(
+              labelBuilder: (state) =>
+                  state.phase == PullRefreshPhase.idle ? 'Custom' : null,
+              header: TestHeader(
+                style: PullRefreshStyle.follow,
+                visibility: PullRefreshVisibility.always,
+                builder: (_, state) => Text('H:${state.label}'),
+              ),
+              footer: TestFooter(
+                style: PullRefreshStyle.follow,
+                visibility: PullRefreshVisibility.always,
+                builder: (_, state) => Text('F:${state.label}'),
+              ),
+              onRefresh: () => PullRefreshResult.success,
+              onLoad: () => PullRefreshResult.success,
+              child: const SizedBox.expand(),
             ),
-            footer: PullRefreshFooter(
-              style: PullRefreshStyle.follow,
-              visibility: PullRefreshVisibility.always,
-              builder: (_, state) => Text('F:${state.label}'),
-            ),
-            onRefresh: () => PullRefreshResult.success,
-            onLoad: () => PullRefreshResult.success,
-            child: const SizedBox.expand(),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('H:Custom'), findsOneWidget);
-    expect(find.text('F:Custom'), findsOneWidget);
-    final gesture = await tester.startGesture(const Offset(400, 300));
-    await gesture.moveBy(const Offset(0, 150));
-    await tester.pump();
-    expect(find.text('H:Release to refresh'), findsOneWidget);
-    await gesture.cancel();
-    await tester.pumpAndSettle();
-    expect(find.text('H:Custom'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('H:Custom'), findsOneWidget);
+      expect(find.text('F:Custom'), findsOneWidget);
+      final gesture = await tester.startGesture(const Offset(400, 300));
+      await gesture.moveBy(const Offset(0, 150));
+      await tester.pump();
+      expect(find.text('H:Release to refresh'), findsOneWidget);
+      await gesture.cancel();
+      await tester.pumpAndSettle();
+      expect(find.text('H:Custom'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('explicit semantic label overrides localized one', (
     tester,
@@ -273,7 +277,7 @@ void main() {
         home: Scaffold(
           body: PullRefresh(
             controller: controller,
-            header: PullRefreshHeader(
+            header: TestHeader(
               visibility: PullRefreshVisibility.always,
               builder: (_, state) => Text(state.label),
             ),

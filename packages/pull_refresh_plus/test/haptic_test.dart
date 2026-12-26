@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show MethodCall, SystemChannels;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
@@ -13,7 +14,7 @@ Widget _appearance(BuildContext context, PullRefreshIndicatorState state) =>
 PullRefreshHeader _header({
   PullRefreshHaptic haptic = PullRefreshHaptic.none,
   bool triggerWhenReach = false,
-}) => PullRefreshHeader(
+}) => TestHeader(
   haptic: haptic,
   triggerWhenReach: triggerWhenReach,
   builder: _appearance,
@@ -22,7 +23,7 @@ PullRefreshHeader _header({
 PullRefreshFooter _footer({
   PullRefreshHaptic haptic = PullRefreshHaptic.none,
   bool triggerWhenReach = false,
-}) => PullRefreshFooter(
+}) => TestFooter(
   haptic: haptic,
   triggerWhenReach: triggerWhenReach,
   builder: _appearance,
@@ -335,9 +336,7 @@ void main() {
     await _mount(
       tester,
       PullRefresh(
-        header: PullClassicHeader(
-          haptic: PullRefreshHaptic.selectionClick,
-        ),
+        header: PullClassicHeader(haptic: PullRefreshHaptic.selectionClick),
         footer: PullClassicFooter(haptic: PullRefreshHaptic.vibrate),
         onRefresh: () {
           refreshes++;

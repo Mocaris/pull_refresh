@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../indicator/footer.dart';
-import '../indicator/header.dart';
+import '../indicator/footer/classic_footer.dart';
+import '../indicator/header/classic_header.dart';
 import '../indicator/indicator.dart';
 import 'refresh_physics.dart';
 import '../secondary/secondary.dart';
@@ -12,8 +12,8 @@ class PullRefreshConfiguration extends InheritedWidget {
   const PullRefreshConfiguration({
     super.key,
     required super.child,
-    this.header = const PullRefreshHeader(),
-    this.footer = const PullRefreshFooter(),
+    this.header = const PullClassicHeader(),
+    this.footer = const PullClassicFooter(),
     this.physics = const PullRefreshPhysics(),
     this.labelBuilder,
     this.refreshSemanticLabel,

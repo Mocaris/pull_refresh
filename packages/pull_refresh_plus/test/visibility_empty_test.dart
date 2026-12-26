@@ -2,54 +2,56 @@ import 'package:flutter/material.dart' show MaterialApp, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
+import 'support/test_indicators.dart';
 
 Future<void> _mount(WidgetTester tester, Widget child) =>
     tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
 
 const _indicatorKey = ValueKey('contentEmpty indicator');
 
-PullRefreshFooter _footer() => PullRefreshFooter(
+PullRefreshFooter _footer() => TestFooter(
   style: PullRefreshStyle.follow,
   visibility: PullRefreshVisibility.contentEmpty,
   builder: (_, state) => Text(state.label, key: _indicatorKey),
 );
 
 void main() {
-  testWidgets('contentEmpty shows on static content and stops when content scrolls', (
-    tester,
-  ) async {
-    await _mount(
-      tester,
-      PullRefresh(
-        footer: _footer(),
-        header: PullRefreshHeader(
-          visibility: PullRefreshVisibility.contentEmpty,
-          builder: (_, state) => Text('header ${state.label}'),
+  testWidgets(
+    'contentEmpty shows on static content and stops when content scrolls',
+    (tester) async {
+      await _mount(
+        tester,
+        PullRefresh(
+          footer: _footer(),
+          header: TestHeader(
+            visibility: PullRefreshVisibility.contentEmpty,
+            builder: (_, state) => Text('header ${state.label}'),
+          ),
+          onLoad: () => PullRefreshResult.success,
+          onRefresh: () => PullRefreshResult.success,
+          child: const Center(child: Text('static content')),
         ),
-        onLoad: () => PullRefreshResult.success,
-        onRefresh: () => PullRefreshResult.success,
-        child: const Center(child: Text('static content')),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(_indicatorKey), findsOneWidget);
-    expect(find.textContaining('header 下拉刷新'), findsOneWidget);
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(_indicatorKey), findsOneWidget);
+      expect(find.textContaining('header 下拉刷新'), findsOneWidget);
 
-    await _mount(
-      tester,
-      PullRefresh(
-        footer: _footer(),
-        onLoad: () => PullRefreshResult.success,
-        child: ListView.builder(
-          itemExtent: 50,
-          itemCount: 30,
-          itemBuilder: (_, index) => Text('item $index'),
+      await _mount(
+        tester,
+        PullRefresh(
+          footer: _footer(),
+          onLoad: () => PullRefreshResult.success,
+          child: ListView.builder(
+            itemExtent: 50,
+            itemCount: 30,
+            itemBuilder: (_, index) => Text('item $index'),
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(_indicatorKey), findsNothing);
-  });
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(_indicatorKey), findsNothing);
+    },
+  );
 
   testWidgets('contentEmpty follows dynamic content extent changes', (
     tester,
@@ -92,7 +94,7 @@ void main() {
     await _mount(
       tester,
       PullRefresh(
-        header: PullRefreshHeader(
+        header: TestHeader(
           style: PullRefreshStyle.follow,
           visibility: PullRefreshVisibility.contentEmpty,
           builder: (_, state) => Text(state.label, key: _indicatorKey),

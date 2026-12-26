@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pull_refresh_plus/pull_refresh_plus.dart';
 
-const _followHeader = PullRefreshHeader(style: PullRefreshStyle.follow);
-const _followFooter = PullRefreshFooter(style: PullRefreshStyle.follow);
+const _followHeader = PullClassicHeader(style: PullRefreshStyle.follow);
+const _followFooter = PullClassicFooter(style: PullRefreshStyle.follow);
 
 class StaticRefreshPage extends StatefulWidget {
   const StaticRefreshPage({super.key});
